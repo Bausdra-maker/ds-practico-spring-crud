@@ -35,7 +35,7 @@ class InstrumentoServicioTests {
 
         val encontrado = servicio.buscarPorId(1)
         assertTrue(encontrado != null)
-        assertEquals("Guitarra", encontrado?.nombre)
+        assertEquals("Guitarra", encontrado.nombre)
     }
 
     @Test
@@ -53,8 +53,8 @@ class InstrumentoServicioTests {
         val resultado = servicio.actualizar(1, actualizado)
 
         assertTrue(resultado != null)
-        assertEquals("Guitarra Acustica", resultado?.nombre)
-        assertEquals(" Fender", resultado?.descripcion)
+        assertEquals("Guitarra Acustica", resultado.nombre)
+        assertEquals(" Fender", resultado.descripcion)
     }
 
     @Test

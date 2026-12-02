@@ -25,28 +25,28 @@ class InstrumentoControlador(
     }
 
     @GetMapping("/{id}")
-    fun buscarPorId(@PathVariable id: Int): ResponseEntity<Instrumento>{
+    fun buscarPorId(@PathVariable id: Int): ResponseEntity<Instrumento> {
         val instrumento = servicio.buscarPorId(id)
         if (instrumento == null) return ResponseEntity.notFound().build()
         return ResponseEntity.ok(instrumento)
     }
 
     @DeleteMapping("/{id}")
-    fun eliminar(@PathVariable id: Int): ResponseEntity<Void>{
+    fun eliminar(@PathVariable id: Int): ResponseEntity<Void> {
         val eliminado = servicio.eliminar(id)
         if (eliminado == false) return ResponseEntity.notFound().build()
         return ResponseEntity.noContent().build()
     }
 
     @PostMapping
-    fun crear(@RequestBody instrumento: Instrumento): ResponseEntity<Instrumento>{
+    fun crear(@RequestBody instrumento: Instrumento): ResponseEntity<Instrumento> {
         if (instrumento.nombre.isBlank()) return ResponseEntity.badRequest().build()
         val post = servicio.guardar(instrumento)
         return ResponseEntity.status(201).body(post)
     }
 
     @PutMapping("/{id}")
-    fun poner(@PathVariable id: Int, @RequestBody instrumento: Instrumento): ResponseEntity<Instrumento>{
+    fun poner(@PathVariable id: Int, @RequestBody instrumento: Instrumento): ResponseEntity<Instrumento> {
         if (instrumento.nombre.isBlank()) return ResponseEntity.badRequest().build()
         val put = servicio.actualizar(id, instrumento)
         if (put == null) return ResponseEntity.notFound().build()
